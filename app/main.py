@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import PlainTextResponse
 
-from app.data import REPORTS
+from app.data import REPORTS, SCHEMAS
 
 app = FastAPI(title="reports-service")
 
@@ -18,7 +18,7 @@ def export(report_id: str):
     if report_id not in REPORTS:
         raise HTTPException(status_code=404, detail="unknown report")
     rows = REPORTS[report_id]
-    columns = list(rows[0].keys())
+    columns = SCHEMAS[report_id]
     lines = [",".join(columns)]
     for row in rows:
         lines.append(",".join(str(row[c]) for c in columns))
