@@ -21,3 +21,9 @@ def test_export_with_rows():
     lines = resp.text.strip().split("\n")
     assert lines[0] == "date,region,amount"
     assert len(lines) == 4
+
+
+def test_export_with_no_rows_returns_header_only():
+    resp = client.get("/export", params={"report_id": "q3-refunds"})
+    assert resp.status_code == 200
+    assert resp.text.strip().split("\n") == ["date,region,amount"]
